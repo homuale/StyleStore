@@ -1,10 +1,56 @@
-CREATE DATABASE IF NOT EXISTS stylestore CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS stylestore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE stylestore;
-SHOW DATABASES;
-SELECT * FROM categorias;
-SELECT p.id, p.nombre, p.precio, p.stock, c.nombre AS categoria
-  FROM productos p JOIN categorias c ON c.id = p.categoria_id;
-SELECT v.id, v.fecha, u.nombre AS vendedor, v.total
-  FROM ventas v JOIN usuarios u ON u.id = v.usuario_id;
-SELECT d.venta_id, p.nombre, d.cantidad, d.precio_unitario, d.subtotal
-  FROM detalle_venta d JOIN productos p ON p.id = d.producto_id ORDER BY d.venta_id;
+
+CREATE TABLE IF NOT EXISTS categorias (
+  id          BIGINT NOT NULL AUTO_INCREMENT,
+  nombre      VARCHAR(30)  NOT NULL,
+  descripcion VARCHAR(150),
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_categorias_nombre (nombre)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id         BIGINT NOT NULL AUTO_INCREMENT,
+  nombre     VARCHAR(60)  NOT NULL,
+  correo     VARCHAR(100) NOT NULL,
+  contrasena VARCHAR(100) NOT NULL,            -- hash BCrypt
+  rol        VARCHAR(20)  NOT NULL,            -- ADMINISTRADOR | VENDEDOR
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_usuarios_correo (correo)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS productos (
+  id           BIGINT NOT NULL AUTO_INCREMENT,
+  nombre       VARCHAR(80)   NOT NULL,
+  precio       DECIMAL(10,2) NOT NULL,
+  stock        INT           NOT NULL,
+  talla        VARCHAR(10)   NOT NULL,
+  imagen       VARCHAR(100)  NOT NULL,
+  categoria_id BIGINT        NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_productos_categoria FOREIGN KEY (categoria_id) REFERENCES categorias (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ventas (
+  id         BIGINT NOT NULL AUTO_INCREMENT,
+  fecha      DATE          NOT NULL,
+  total      DECIMAL(10,2) NOT NULL,
+  usuario_id BIGINT        NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_ventas_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS detalle_venta (
+  id              BIGINT NOT NULL AUTO_INCREMENT,
+  venta_id        BIGINT        NOT NULL,
+  producto_id     BIGINT        NOT NULL,
+  cantidad        INT           NOT NULL,
+  precio_unitario DECIMAL(10,2) NOT NULL,
+  subtotal        DECIMAL(10,2) NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_detalle_venta  FOREIGN KEY (venta_id)    REFERENCES ventas (id),
+  CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id) REFERENCES productos (id)
+) ENGINE=InnoDB;
+
+-- Consultas
+SELECT * FROM usuarios;
