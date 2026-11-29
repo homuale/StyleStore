@@ -13,6 +13,9 @@
               <h1 class="h4 mb-1">Iniciar sesión</h1>
               <p class="text-body-secondary small mb-4">Accede con tu cuenta</p>
 
+              <div th:if="${param.error}" class="alert alert-danger" role="alert">Correo o contraseña incorrectos</div>
+              <div th:if="${param.logout}" class="alert alert-success" role="alert">Sesión cerrada correctamente</div>
+
               <form th:action="@{/login}" method="post">
                 <div class="mb-3">
                   <label for="correo" class="form-label">Correo</label>
@@ -23,18 +26,7 @@
                   <input type="password" class="form-control" id="contrasena" name="contrasena" required>
                 </div>
 
-                <div class="mb-4">
-                  <label class="form-label d-block">Rol del usuario:</label>
-                  <div class="btn-group w-100" role="group" aria-label="Selección de rol">
-                    <input type="radio" class="btn-check" name="rol" id="rolVendedor" value="vendedor" autocomplete="off" checked>
-                    <label class="btn btn-outline-dark" for="rolVendedor">Vendedor</label>
-
-                    <input type="radio" class="btn-check" name="rol" id="rolAdmin" value="admin" autocomplete="off">
-                    <label class="btn btn-outline-dark" for="rolAdmin">Administrador</label>
-                  </div>
-                </div>
-
-                <div class="d-grid mb-3">
+                <div class="d-grid mb-3 mt-4">
                   <button type="submit" class="btn btn-brand">Ingresar</button>
                 </div>
                 <p class="text-center small mb-0">

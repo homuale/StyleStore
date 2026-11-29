@@ -42,7 +42,7 @@
       </table>
     </div>
 
-    <form th:action="@{/ventas/{id}/eliminar(id=${venta.id})}" method="post"
+    <form th:if="${esAdmin}" th:action="@{/ventas/{id}/eliminar(id=${venta.id})}" method="post"
           onsubmit="return confirm('¿Eliminar esta venta? El stock se devolverá a los productos.');">
       <button class="btn btn-outline-danger" type="submit">Eliminar venta</button>
     </form>

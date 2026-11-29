@@ -15,12 +15,10 @@
     <form th:action="@{/ventas}" method="post">
       <div class="row mb-3">
         <div class="col-12 col-md-6 col-lg-4">
-          <label for="usuarioId" class="form-label">Vendedor</label>
-          <select class="form-select" id="usuarioId" name="usuarioId" required>
-            <option value="" disabled selected>Seleccione un vendedor</option>
-            <option th:each="u : ${usuarios}" th:value="${u.id}"
-                    th:text="${u.nombre + ' (' + u.correo + ')'}">Vendedor</option>
-          </select>
+          <label class="form-label">Vendedor</label>
+          <input type="text" class="form-control" readonly
+                 th:value="${vendedor != null} ? ${vendedor.nombre + ' (' + vendedor.correo + ')'} : ''">
+          <div class="form-text">La venta se registra a nombre del usuario que inició sesión</div>
         </div>
       </div>
 
