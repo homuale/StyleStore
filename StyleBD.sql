@@ -52,5 +52,8 @@ CREATE TABLE IF NOT EXISTS detalle_venta (
   CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id) REFERENCES productos (id)
 ) ENGINE=InnoDB;
 
--- Consultas
-SELECT * FROM usuarios;
+-- Consultas útiles para la demo / evidencias
+SELECT id, nombre, correo, rol, LEFT(contrasena, 7) AS hash_inicio FROM usuarios;
+SELECT p.nombre, c.nombre AS categoria, p.precio, p.stock FROM productos p JOIN categorias c ON c.id = p.categoria_id;
+SELECT v.id, v.fecha, u.nombre AS vendedor, v.total FROM ventas v JOIN usuarios u ON u.id = v.usuario_id;
+SELECT * FROM productos;
