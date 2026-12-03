@@ -1,8 +1,8 @@
 package com.style_store.demo.controller;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Optional;
 
 import org.springframework.dao.DataIntegrityViolationException;
@@ -138,7 +138,7 @@ public class ProductoController {
     }
 
     /** Opciones del selector de talla; "Ninguna" es para accesorios u otros productos sin talla */
-    private static final List<String> TALLAS = List.of("S", "M", "L", "Ninguna");
+    private static final List<String> TALLAS = List.of("XS", "S", "M", "L", "XL", "Ninguna");
 
     private String formulario(Model model, Producto producto) {
         model.addAttribute("producto", producto);

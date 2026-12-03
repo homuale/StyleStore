@@ -24,7 +24,7 @@
                   method="post" novalidate>
 
               <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre: </label>
+                <label for="nombre" class="form-label">Nombre</label>
                 <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
                        th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
                 <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</div>
@@ -32,13 +32,13 @@
 
               <div class="row">
                 <div class="col-6 mb-3">
-                  <label for="precio" class="form-label">Precio (S/):   </label>
+                  <label for="precio" class="form-label">Precio (S/)</label>
                   <input type="number" step="0.01" id="precio" th:field="*{precio}" class="form-control"
                          th:classappend="${#fields.hasErrors('precio')} ? 'is-invalid'">
                   <div class="invalid-feedback" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}">Error</div>
                 </div>
                 <div class="col-6 mb-3">
-                  <label for="stock" class="form-label">Stock: </label>
+                  <label for="stock" class="form-label">Stock</label>
                   <input type="number" id="stock" th:field="*{stock}" class="form-control"
                          th:classappend="${#fields.hasErrors('stock')} ? 'is-invalid'">
                   <div class="invalid-feedback" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}">Error</div>
@@ -47,7 +47,7 @@
 
               <div class="row">
                 <div class="col-6 mb-3">
-                  <label for="talla" class="form-label">Talla: </label>
+                  <label for="talla" class="form-label">Talla</label>
                   <select id="talla" th:field="*{talla}" class="form-select"
                           th:classappend="${#fields.hasErrors('talla')} ? 'is-invalid'">
                     <option value="">Seleccione...</option>
@@ -56,7 +56,7 @@
                   <div class="invalid-feedback" th:if="${#fields.hasErrors('talla')}" th:errors="*{talla}">Error</div>
                 </div>
                 <div class="col-6 mb-3">
-                  <label for="categoria" class="form-label">Categoría: </label>
+                  <label for="categoria" class="form-label">Categoría</label>
                   <select id="categoria" th:field="*{categoria.id}" class="form-select"
                           th:classappend="${#fields.hasErrors('categoria')} ? 'is-invalid'">
                     <option value="">Seleccione...</option>
@@ -67,7 +67,7 @@
               </div>
 
               <div class="mb-4">
-                <label for="imagen" class="form-label">Imagen: </label>
+                <label for="imagen" class="form-label">Imagen (nombre del archivo en static/img)</label>
                 <input type="text" id="imagen" th:field="*{imagen}" class="form-control" placeholder="imagen1.jpeg"
                        th:classappend="${#fields.hasErrors('imagen')} ? 'is-invalid'">
                 <div class="invalid-feedback" th:if="${#fields.hasErrors('imagen')}" th:errors="*{imagen}">Error</div>

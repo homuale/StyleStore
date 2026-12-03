@@ -82,9 +82,9 @@ class StyleStoreSeguridadTests {
     // P3 - Ruta protegida sin sesión redirige al login
     @Test
     void adminSinSesionRedirigeAlLogin() throws Exception {
-        mvc.perform(get("/admin/productos"))
+        mvc.perform(get("/admin/usuarios"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/login"));
+                .andExpect(redirectedUrl("http://localhost/login"));
     }
 
     // P4 - Autorización por rol: el vendedor no entra al panel admin
