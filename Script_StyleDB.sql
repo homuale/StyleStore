@@ -1,3 +1,11 @@
+-- ============================================================
+-- StyleStore - Script de base de datos MySQL (Proyecto Final)
+-- Normalmente NO es necesario ejecutarlo: Hibernate crea las tablas
+-- (spring.jpa.hibernate.ddl-auto=update) y DataLoader carga los datos.
+-- Sirve como evidencia del modelo y para crear la BD manualmente.
+-- Los usuarios (admin/vendedores) los crea la aplicación al primer arranque
+-- con la contraseña cifrada con BCrypt, por eso no se insertan aquí.
+-- ============================================================
 CREATE DATABASE IF NOT EXISTS stylestore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE stylestore;
 
@@ -53,7 +61,6 @@ CREATE TABLE IF NOT EXISTS detalle_venta (
 ) ENGINE=InnoDB;
 
 -- Consultas útiles para la demo / evidencias
-SELECT id, nombre, correo, rol, LEFT(contrasena, 7) AS hash_inicio FROM usuarios;
-SELECT p.nombre, c.nombre AS categoria, p.precio, p.stock FROM productos p JOIN categorias c ON c.id = p.categoria_id;
-SELECT v.id, v.fecha, u.nombre AS vendedor, v.total FROM ventas v JOIN usuarios u ON u.id = v.usuario_id;
-SELECT * FROM productos;
+-- SELECT id, nombre, correo, rol, LEFT(contrasena, 7) AS hash_inicio FROM usuarios;
+-- SELECT p.nombre, c.nombre AS categoria, p.precio, p.stock FROM productos p JOIN categorias c ON c.id = p.categoria_id;
+-- SELECT v.id, v.fecha, u.nombre AS vendedor, v.total FROM ventas v JOIN usuarios u ON u.id = v.usuario_id;
